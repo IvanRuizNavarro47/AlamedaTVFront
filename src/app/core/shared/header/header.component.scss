@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Satisfy&display=swap');
+
+#header{
+    background: rgb(94,193,235);
+    background: linear-gradient(0deg, rgba(94,193,235,1) 0%, rgba(189,243,255,1) 100%);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    color: black;
+    justify-content: space-between;
+    padding: 0px 15px;
+}
+
+.intro-header{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.despl{
+    width: 50px;
+    border-radius: 100%;
+    padding: 5px;
+
+    transition-duration: 0.5s;
+}
+
+.despl:hover{
+    background-color: #FF746F;
+    transition-duration: 0.5s;
+}
+
+.satisfy{
+    font-family: 'Satisfy', cursive;
+}
+
+.logo{
+    width: 100px;
+}
+
+.buscador{
+    width: 400px;
+    background-color: white;
+    border-radius: 50px;
+    border: none;
+    padding: 10px;
+}
+
+.btn-login{
+    padding: 0px 10px;
+    width: max-content;
+    border-radius: 30px;
+    background-color: #FF746F;
+    font-family: 'Satisfy', cursive;
+    text-align: center;
+}
