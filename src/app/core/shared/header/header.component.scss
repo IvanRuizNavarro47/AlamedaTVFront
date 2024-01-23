@@ -21,12 +21,12 @@
     width: 50px;
     border-radius: 100%;
     padding: 5px;
-
+    background-color: #FF746F;
     transition-duration: 0.5s;
 }
 
 .despl:hover{
-    background-color: #FF746F;
+    background-color: #df625e;
     transition-duration: 0.5s;
 }
 
@@ -38,12 +38,47 @@
     width: 100px;
 }
 
+.search-case{
+    background-color: #FF746F;
+    transition-duration: 0.5s;
+    border-radius: 20px;
+    padding: 10px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.search-case:hover{
+    background-color: #df625e;
+    transition-duration: 0.5s;
+}
+
 .buscador{
     width: 400px;
     background-color: white;
-    border-radius: 50px;
+    border-radius: 50px 0px 0px 50px;
     border: none;
     padding: 10px;
+}
+
+.btn-submit{
+    display: flex;
+    margin-left: 10px;
+    align-items: center;
+    padding: 9.5px;
+    background-color: white;
+    border-radius: 0% 100% 100% 0%;
+    transition-duration: 0.3s;
+}
+
+.search-icon{
+    width: 20px;
+    transition-duration: 0.3s;
+}
+
+.search-icon:hover{
+    width: 30px;
+    transition-duration: 0.3s;
 }
 
 .btn-login{
@@ -51,6 +86,12 @@
     width: max-content;
     border-radius: 30px;
     background-color: #FF746F;
+    transition-duration: 0.5s;
     font-family: 'Satisfy', cursive;
     text-align: center;
+}
+
+.btn-login:hover{
+    background-color: #df625e;
+    transition-duration: 0.5s;
 }

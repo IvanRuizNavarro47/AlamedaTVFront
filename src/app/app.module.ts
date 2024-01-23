@@ -6,15 +6,27 @@ import { IonicModule, IonicRouteStrategy } from '@ionic/angular';
 
 import { AppComponent } from './app.component';
 import { AppRoutingModule } from './app-routing.module';
-import { HeaderComponent } from './header/header.component';
+import { InicioComponent } from './public/inicio/inicio.component';
+import { HeaderComponent } from './core/shared/header/header.component';
+import { FooterComponent } from './core/shared/footer/footer.component';
+import { HttpClientModule } from '@angular/common/http';
+import { EtiquetaService } from './public/inicio/etiqueta.service';
 
 @NgModule({
   declarations: [
   AppComponent,
-  HeaderComponent
+  InicioComponent,
+  HeaderComponent,
+  FooterComponent
 ],
-  imports: [BrowserModule, IonicModule.forRoot(), AppRoutingModule],
-  providers: [{ provide: RouteReuseStrategy, useClass: IonicRouteStrategy }],
+  imports: [
+    BrowserModule,
+    IonicModule.forRoot(),
+    AppRoutingModule,
+    HttpClientModule
+  ],
+
+  providers: [EtiquetaService,{ provide: RouteReuseStrategy, useClass: IonicRouteStrategy }],
   bootstrap: [AppComponent],
 })
 export class AppModule {}
