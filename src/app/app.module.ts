@@ -11,6 +11,7 @@ import { HeaderComponent } from './core/shared/header/header.component';
 import { FooterComponent } from './core/shared/footer/footer.component';
 import { HttpClientModule } from '@angular/common/http';
 import { EtiquetaService } from './public/inicio/etiqueta.service';
+import { VideoService } from './public/inicio/video.service';
 
 @NgModule({
   declarations: [
@@ -26,7 +27,7 @@ import { EtiquetaService } from './public/inicio/etiqueta.service';
     HttpClientModule
   ],
 
-  providers: [EtiquetaService,{ provide: RouteReuseStrategy, useClass: IonicRouteStrategy }],
+  providers: [EtiquetaService, VideoService,{ provide: RouteReuseStrategy, useClass: IonicRouteStrategy }],
   bootstrap: [AppComponent],
 })
 export class AppModule {}
