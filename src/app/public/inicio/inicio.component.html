@@ -1,0 +1,12 @@
+<h1>¡Bienvenido de nuevo!</h1>
+<div class="etiquetas-list">
+  <button class="etiqueta" *ngFor="let etiqueta of etiquetas">
+    <p> {{ etiqueta.nombre }} </p>
+  </button>
+  </div>
+  <div class="videos-list">
+    <div *ngFor="let video of videos">
+      <p> {{ video.nombre }} </p>
+      <p> {{ video.id_canal }} </p>
+    </div>
+  </div>

@@ -1,0 +1,15 @@
+.etiquetas-list{
+    background-color: aqua;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+.etiqueta{
+    background-color: rgb(51, 51, 51);
+    padding: 5px 30px;
+    transition-duration: 0.3s;
+}
+.etiqueta:hover{
+    background-color: rgb(41, 41, 41);
+    transition-duration: 0.3s;
+}
