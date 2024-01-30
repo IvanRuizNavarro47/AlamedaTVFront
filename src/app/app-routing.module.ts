@@ -1,5 +1,7 @@
 import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
+import { LoginComponent } from './login/login.component';
+import {InicioComponent} from "./public/inicio/inicio.component";  // Asegúrate de importar LoginComponent
 
 const routes: Routes = [
   {
@@ -12,6 +14,8 @@ const routes: Routes = [
     redirectTo: 'canal',
     pathMatch: 'full'
   },
+  {path: 'login', component: LoginComponent, pathMatch: 'full'},
+  {path: 'inicio', component: InicioComponent, pathMatch: 'full'}
 ];
 
 @NgModule({

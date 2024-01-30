@@ -13,23 +13,27 @@ import { HttpClientModule } from '@angular/common/http';
 import { EtiquetaService } from './public/inicio/etiqueta.service';
 import { VideoService } from './public/inicio/video.service';
 import { CanalComponent } from './public/canal/canal.component';
+import { LoginComponent } from "./login/login.component";
 
 @NgModule({
   declarations: [
-  AppComponent,
-  InicioComponent,
-  HeaderComponent,
-  FooterComponent,
-  CanalComponent
-],
+    AppComponent,
+    InicioComponent,
+    HeaderComponent,
+    FooterComponent,
+    CanalComponent,
+    LoginComponent
+  ],
   imports: [
     BrowserModule,
     IonicModule.forRoot(),
     AppRoutingModule,
     HttpClientModule
   ],
-
-  providers: [EtiquetaService, VideoService,{ provide: RouteReuseStrategy, useClass: IonicRouteStrategy }],
-  bootstrap: [AppComponent],
+  providers: [/*EtiquetaService, VideoService,*/{ provide: RouteReuseStrategy, useClass: IonicRouteStrategy }],
+  bootstrap: [AppComponent]
 })
-export class AppModule {}
+
+export class AppModule {
+
+}
