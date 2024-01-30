@@ -7,6 +7,11 @@ const routes: Routes = [
     redirectTo: 'inicio',
     pathMatch: 'full'
   },
+  {
+    path: 'channel',
+    redirectTo: 'canal',
+    pathMatch: 'full'
+  },
 ];
 
 @NgModule({
