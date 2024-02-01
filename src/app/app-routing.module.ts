@@ -18,6 +18,7 @@ const routes: Routes = [
   {path: 'inicio', component: InicioComponent, pathMatch: 'full'}
 ];
 
+
 @NgModule({
   imports: [
     RouterModule.forRoot(routes, { preloadingStrategy: PreloadAllModules })
