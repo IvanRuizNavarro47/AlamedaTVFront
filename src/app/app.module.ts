@@ -15,6 +15,7 @@ import { VideoService } from './public/inicio/video.service';
 import { CanalComponent } from './public/canal/canal.component';
 import { LoginComponent } from "./login/login.component";
 import {RegistroComponent} from "./registro/registro.component";
+import {ReactiveFormsModule} from "@angular/forms";
 
 @NgModule({
   declarations: [
@@ -30,7 +31,8 @@ import {RegistroComponent} from "./registro/registro.component";
     BrowserModule,
     IonicModule.forRoot(),
     AppRoutingModule,
-    HttpClientModule
+    HttpClientModule,
+    ReactiveFormsModule
   ],
   providers: [/*EtiquetaService, VideoService,*/{ provide: RouteReuseStrategy, useClass: IonicRouteStrategy }],
   bootstrap: [AppComponent]

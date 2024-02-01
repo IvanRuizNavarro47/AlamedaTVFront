@@ -17,6 +17,7 @@ const routes: Routes = [
   },
   {path: 'login', component: LoginComponent, pathMatch: 'full'},
   {path: 'registro', component: RegistroComponent, pathMatch: 'full'},
+  {path: 'inicio', component: InicioComponent, pathMatch: 'full'},
 ];
 
 

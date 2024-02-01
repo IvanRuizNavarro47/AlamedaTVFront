@@ -183,6 +183,7 @@ body {
 .card .input-container {
   position: relative;
   margin: 0 60px 50px;
+
 }
 .card .input-container input {
   outline: none;
@@ -373,16 +374,16 @@ body {
   content: "×";
 }
 .card.alt .input-container input {
-  color: #ffffff;
+  color: #262525;
 }
 .card.alt .input-container input:focus ~ label {
-  color: #ffffff;
+  color: #262525;
 }
 .card.alt .input-container input:focus ~ .bar:before, .card.alt .input-container input:focus ~ .bar:after {
-  background: #ffffff;
+  background: #262525;
 }
 .card.alt .input-container input:valid ~ label {
-  color: #ffffff;
+  color: #262525;
 }
 .card.alt .input-container label {
   color: #0d0d0d;
