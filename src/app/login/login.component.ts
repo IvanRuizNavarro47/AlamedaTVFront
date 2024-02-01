@@ -18,6 +18,7 @@ export class LoginComponent implements AfterViewInit {
       this.renderer.addClass(containerElement, 'active');
     });
 
+
     const closeElement = this.el.nativeElement.querySelector('.close');
     this.renderer.listen(closeElement, 'click', () => {
       this.renderer.removeClass(containerElement, 'active');

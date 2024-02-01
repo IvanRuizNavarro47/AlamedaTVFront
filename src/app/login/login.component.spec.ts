@@ -13,6 +13,7 @@ describe('LoginComponent', () => {
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
+
     fixture = TestBed.createComponent(LoginComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
