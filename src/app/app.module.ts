@@ -14,6 +14,7 @@ import { EtiquetaService } from './public/inicio/etiqueta.service';
 import { VideoService } from './public/inicio/video.service';
 import { CanalComponent } from './public/canal/canal.component';
 import { LoginComponent } from "./login/login.component";
+import {RegistroComponent} from "./registro/registro.component";
 
 @NgModule({
   declarations: [
@@ -22,7 +23,8 @@ import { LoginComponent } from "./login/login.component";
     HeaderComponent,
     FooterComponent,
     CanalComponent,
-    LoginComponent
+    LoginComponent,
+    RegistroComponent
   ],
   imports: [
     BrowserModule,

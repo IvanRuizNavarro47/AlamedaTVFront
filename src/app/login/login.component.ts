@@ -9,6 +9,8 @@ export class LoginComponent implements AfterViewInit {
 
   constructor(private el: ElementRef, private renderer: Renderer2) {}
 
+
+
   ngAfterViewInit() {
     // Usar Angular Renderer en lugar de jQuery
     const toggleElement = this.el.nativeElement.querySelector('.toggle');
