@@ -5,8 +5,14 @@
   </button>
   </div>
   <div class="videos-list">
-    <div *ngFor="let video of videos">
-      <p> {{ video.nombre }} </p>
-      <p> {{ video.id_canal }} </p>
+    <div class="video-box" *ngFor="let video of videos">
+      <iframe [src]="video.url"></iframe>
+      <div class="info-canal">
+        <img class="img-canal" [src]="video.idCanal.urlImagen">
+        <div class="video-info">
+          <p> {{ video.titulo }} </p>
+          <p class="nombre-canal"> {{ video.idCanal.usuario.username }} </p>
+        </div>
+      </div>
     </div>
   </div>

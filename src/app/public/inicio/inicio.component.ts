@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { EtiquetaService } from './etiqueta.service';
 import { VideoService } from './video.service';
+import { map } from 'rxjs';
 
 @Component({
   selector: 'app-inicio',
@@ -24,5 +25,4 @@ export class InicioComponent  implements OnInit {
       this.videos = response;
     })
   }
-
 }
