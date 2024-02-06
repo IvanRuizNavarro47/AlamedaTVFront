@@ -13,6 +13,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { EtiquetaService } from './public/inicio/etiqueta.service';
 import { VideoService } from './public/inicio/video.service';
 import { CanalComponent } from './public/canal/canal.component';
+import { CanalService } from './public/canal/canal.service';
 
 @NgModule({
   declarations: [
@@ -29,7 +30,7 @@ import { CanalComponent } from './public/canal/canal.component';
     HttpClientModule
   ],
 
-  providers: [EtiquetaService, VideoService,{ provide: RouteReuseStrategy, useClass: IonicRouteStrategy }],
+  providers: [EtiquetaService, CanalService, VideoService,{ provide: RouteReuseStrategy, useClass: IonicRouteStrategy }],
   bootstrap: [AppComponent],
 })
 export class AppModule {}

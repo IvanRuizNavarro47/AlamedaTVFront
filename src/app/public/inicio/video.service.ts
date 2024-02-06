@@ -10,7 +10,7 @@ import { map } from 'rxjs';
   providedIn: 'root'
 })
 export class VideoService {
-  private apiUrl = 'http://127.0.0.1:8001/api/video';
+  private apiUrl = 'http://127.0.0.1:8000/api/video';
 
   constructor(private http: HttpClient, private sanitizer: DomSanitizer) { }
 
@@ -20,7 +20,7 @@ export class VideoService {
     );
   }
 
-  private sanitizeVideoData(videos: any[]): any[] {
+  sanitizeVideoData(videos: any[]): any[] {
     return videos.map(video => {
       // Asegurarse de que 'url' y 'idCanal.urlImagen' existen en el objeto antes de sanitizar
       if (video.url) {

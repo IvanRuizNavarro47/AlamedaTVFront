@@ -1,22 +1,15 @@
 import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
+import { InicioComponent } from './public/inicio/inicio.component';
+import { CanalComponent } from './public/canal/canal.component';
 
 const routes: Routes = [
-  {
-    path: '',
-    redirectTo: 'inicio',
-    pathMatch: 'full'
-  },
-  {
-    path: 'channel',
-    redirectTo: 'canal',
-    pathMatch: 'full'
-  },
+  { path: '',  component:InicioComponent },
+  { path: 'canal/:id', component:CanalComponent }
 ];
 
 @NgModule({
-  imports: [
-    RouterModule.forRoot(routes, { preloadingStrategy: PreloadAllModules })
+  imports: [RouterModule.forRoot(routes, { preloadingStrategy: PreloadAllModules })
   ],
   exports: [RouterModule]
 })
