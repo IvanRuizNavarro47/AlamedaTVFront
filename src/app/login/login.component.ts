@@ -51,28 +51,23 @@ export class LoginComponent implements AfterViewInit {
     }
   }
 
-
   async onSubmitReg() {
-    if (this.formularioReg.valid) {
-      const password = this.formularioReg.value.password;
-      const repeatPassword = this.formularioReg.value.repeatPassword;
+    if (this.formularioReg.get("password")?.value === this.formularioReg.get("repeatPassword")?.value) {
+      // Las contraseñas coinciden, proceder con el envío
+      const datosRegistro = new Login(
+        this.formularioReg.get("username")?.value,
+        this.formularioReg.get("password")?.value
+      );
 
-      if (password === repeatPassword) {
-        // Las contraseñas coinciden, proceder con el envío
-        const datosRegistro = {
-          username: this.formularioReg.value.username,
-          password: this.formularioReg.value.password,
-          // Otros campos si es necesario
-        };
+      // Lógica para enviar los datos de registro al servidor
+      this.passwordMismatch = false; // Reiniciar la variable de error
 
-        // Lógica para enviar los datos de registro al servidor
-        this.passwordMismatch = false; // Reiniciar la variable de error
-      } else {
-        // Las contraseñas no coinciden
-        this.passwordMismatch = true;
-      }
+      await this.router.navigate(["registro"], {
+        queryParams: { datosRegistro: JSON.stringify(datosRegistro) }
+      });
     } else {
-      // El formulario no es válido, puedes mostrar un mensaje o realizar alguna acción
+      // Las contraseñas no coinciden
+      this.passwordMismatch = true;
     }
   }
 

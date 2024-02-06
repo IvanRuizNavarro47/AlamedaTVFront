@@ -6,10 +6,10 @@ export class UsuarioDTO {
   rol?: string;
   nombre?: string;
   apellidos?: string;
-  fechaNacimiento?: Date;
+  fechaNacimiento?: string;
 
 
-  constructor(username:string, password:string, email: string, rol: string, nombre: string, apellidos: string, fechaNacimiento: Date){
+  constructor(username:string, password:string, email: string, rol: string, nombre: string, apellidos: string, fechaNacimiento: string){
     this.username=username;
     this.password=password;
     this.email=email;

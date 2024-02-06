@@ -19,16 +19,17 @@ export class AuthService {
 
   constructor(private http: HttpClient) {}
 
-  registroUsuario (canalDTO:CanalDTO){
+  registroUsuario (canal:CanalDTO){
 
     // Encabezados de la petición
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
+      'Access-Control-Allow-Origin': '*',
     });
 
 
     // Convertir el objeto a JSON
-    const body = JSON.stringify(canalDTO);
+    const body = JSON.stringify({'canal': canal});
 
     console.log("El body tiene estos datos: ", body)
 
