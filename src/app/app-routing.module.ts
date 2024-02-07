@@ -1,5 +1,9 @@
 import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
+import {LoginComponent} from "./login/login.component";
+import {RegistroComponent} from "./registro/registro.component";
+import {InicioComponent} from "./public/inicio/inicio.component";
+import {CanalComponent} from "./public/canal/canal.component";
 
 const routes: Routes = [
   {
