@@ -9,8 +9,8 @@ import {CanalDTO} from "../core/dto/CanalDTO";
   providedIn: 'root',
 })
 export class AuthService {
-  private loginUrl = 'http://127.0.0.1:8000/api/login_check';
-  private registroUrl = 'http://127.0.0.1:8000/api/auth/register';
+  private loginUrl = '/api/login_check';
+  private registroUrl = '/api/auth/register';
   private tokenKey = 'token';
   private token: string | null = null;
   private username: string = "";
@@ -26,7 +26,6 @@ export class AuthService {
       'Content-Type': 'application/json',
       'Access-Control-Allow-Origin': '*',
     });
-
 
     // Convertir el objeto a JSON
     const body = JSON.stringify({'canal': canal});
