@@ -1,0 +1,80 @@
+/* Agrega tus estilos personalizados aquí */
+body {
+  background: #0d0d0d;
+  color: #0d0d0d;
+  font-family: "RobotoDraft", "Roboto", sans-serif;
+  font-size: 14px;
+  overflow: scroll;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.card {
+  background: linear-gradient(0deg, rgba(94,193,235,1) 0%, rgba(189,243,255,1) 100%);
+  border-radius: 5px;
+  padding: 20px;
+  box-sizing: border-box;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  transition: 0.3s ease;
+}
+
+.title {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+.form-row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.input-container {
+  flex: 0 0 48%; /* Puedes ajustar este valor según tus necesidades */
+  margin-bottom: 20px; /* Agregado para espaciar los elementos */
+}
+
+.input-container label {
+  margin-bottom: 5px;
+  display: block;
+}
+
+.input-container input {
+  width: 100%;
+  height: 30px;
+  margin-bottom: 10px;
+}
+
+.button-container {
+  text-align: center;
+}
+
+button {
+  cursor: pointer;
+  background: #FF746F;
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 3px;
+  transition: 0.3s ease;
+}
+
+.card .title {
+  position: relative;
+  z-index: 1;
+  border-left: 5px solid #FF746F;
+  margin: 10px -20px 35px;
+  padding: 10px 0 10px 50px;
+  color: #FF746F;
+  font-size: 32px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+button:hover {
+  background: #262525;
+}

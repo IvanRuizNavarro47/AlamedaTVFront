@@ -10,7 +10,7 @@ import { map } from 'rxjs';
   providedIn: 'root'
 })
 export class VideoService {
-  private apiUrl = 'http://127.0.0.1:8000/api/video';
+  private apiUrl = '/api/video';
 
   constructor(private http: HttpClient, private sanitizer: DomSanitizer) { }
 
