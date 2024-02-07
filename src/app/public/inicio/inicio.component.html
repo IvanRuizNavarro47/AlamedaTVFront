@@ -1,16 +1,36 @@
-<ion-router-outlet>
 <app-header></app-header>
-<h1>¡Bienvenido de nuevo!</h1>
-<div class="etiquetas-list">
-  <button class="etiqueta" *ngFor="let etiqueta of etiquetas">
-    <p> {{ etiqueta.nombre }} </p>
-  </button>
+<div class="content">
+  <div class="despl-lateral">
+    <button class="btn-lateral" [routerLink]="['']">Inicio</button>
+    <button class="btn-lateral" [routerLink]="['/suscripciones']">Suscripciones</button>
+    <button class="btn-lateral" [routerLink]="['/canal, 1']">Mi canal</button>
+    <button class="btn-lateral" [routerLink]="['/subir-video']">Subir vídeo</button>
+    <button class="btn-lateral" [routerLink]="['/historial']">Historial</button>
   </div>
-  <div class="videos-list">
-    <div *ngFor="let video of videos">
-      <p> {{ video.nombre }} </p>
-      <p> {{ video.id_canal }} </p>
-    </div>
+  <div class="rest">
+    <h1>¡Bienvenido de nuevo!</h1>
+    <div class="etiquetas-list">
+      <button class="etiqueta" *ngFor="let etiqueta of etiquetas">
+        <p> {{ etiqueta.nombre }} </p>
+      </button>
+      </div>
+      <div class="videos-list">
+        <div class="iterable" *ngFor="let row of getVideosInRows()">
+          <div class="row">
+            <div class="video-box" *ngFor="let video of row">
+              <iframe [src]="video.url"></iframe>
+            <div class="info-canal">
+              <p> {{ video.titulo }} </p>
+              <div class="video-info">
+                <img class="img-canal" [src]="video.idCanal.urlImagen">
+                <a [routerLink]="['/canal', video.idCanal.id]"><p class="nombre-canal"> {{ video.idCanal.usuario.username }} </p></a>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
   </div>
+</div>
+
 <app-footer></app-footer>
-</ion-router-outlet>

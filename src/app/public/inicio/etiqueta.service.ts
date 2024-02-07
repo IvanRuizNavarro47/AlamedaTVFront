@@ -8,7 +8,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class EtiquetaService {
-  private apiUrl = 'http://127.0.0.1:8001/api/etiqueta';
+  private apiUrl = 'http://127.0.0.1:8000/api/etiqueta';
 
   constructor(private http: HttpClient) { }
 

@@ -1,0 +1,34 @@
+<app-header></app-header>
+<div class="content">
+    <div class="despl-lateral">
+      <button class="btn-lateral" [routerLink]="['']">Inicio</button>
+      <button class="btn-lateral" [routerLink]="['/suscripciones']">Suscripciones</button>
+      <button class="btn-lateral" [routerLink]="['/canal, 1']">Mi canal</button>
+      <button class="btn-lateral" [routerLink]="['/subir-video']">Subir vídeo</button>
+      <button class="btn-lateral" [routerLink]="['/historial']">Historial</button>
+    </div>
+    <div class="rest">
+        <div class="info-canal">
+          <img class="img" [src]="canalData.urlImagen">
+          <div class="text-info">
+            <h1>{{ canalData.usuario.username }}</h1>
+            <p>{{ canalData.descripcion }}</p>
+          </div>
+        </div>
+        <h2>Publicaciones recientes</h2>
+        <div class="videos-list">
+          <div class="video-box" *ngFor="let video of canalData.videos">
+              <iframe [src]="video.url"></iframe>
+              <div class="info-canal">
+                <p> {{ video.titulo }} </p>
+                <div class="video-info">
+                  <img class="img-canal" [src]="canalData.url_imagen">
+                  <a [routerLink]="['/canal', canalData.id]"><p class="nombre-canal"> {{ canalData.usuario.username }} </p></a>
+                </div>
+              </div>
+          </div>
+      </div>
+    </div>
+</div>
+
+<app-footer></app-footer>

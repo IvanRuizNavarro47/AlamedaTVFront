@@ -13,6 +13,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { EtiquetaService } from './public/inicio/etiqueta.service';
 import { VideoService } from './public/inicio/video.service';
 import { CanalComponent } from './public/canal/canal.component';
+import { CanalService } from './public/canal/canal.service';
 import { LoginComponent } from "./login/login.component";
 import {RegistroComponent} from "./registro/registro.component";
 import {ReactiveFormsModule} from "@angular/forms";
@@ -34,7 +35,7 @@ import {ReactiveFormsModule} from "@angular/forms";
     HttpClientModule,
     ReactiveFormsModule
   ],
-  providers: [/*EtiquetaService, VideoService,*/{ provide: RouteReuseStrategy, useClass: IonicRouteStrategy }],
+  providers: [/*EtiquetaService, CanalService, VideoService,*/{ provide: RouteReuseStrategy, useClass: IonicRouteStrategy }],
   bootstrap: [AppComponent]
 })
 

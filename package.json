@@ -1,5 +1,5 @@
 {
-  "name": "alameda-tv-frontend",
+  "name": "AlamedaTVFrontEnd",
   "version": "0.0.1",
   "author": "Ionic Framework",
   "homepage": "https://ionicframework.com/",
@@ -29,6 +29,7 @@
     "@ionic/angular": "^7.0.0",
     "ionicons": "^7.0.0",
     "nx": "^17.3.0",
+    "ngx-pipes": "^3.2.2",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.14.2"
