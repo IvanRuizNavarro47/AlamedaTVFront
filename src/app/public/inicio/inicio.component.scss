@@ -26,9 +26,9 @@
 .rest {
   overflow-x: auto;
   margin-left: 10px;
+  padding-bottom: 100px;
 }
 .etiquetas-list{
-    background-color: aqua;
     display: flex;
     flex-direction: row;
     justify-content: space-around;
@@ -82,6 +82,9 @@
     display: flex;
     flex-direction: row;
     align-items: center;
+}
+.video-info a{
+    text-decoration: none;
 }
 .row{
     display: flex;
