@@ -2,8 +2,12 @@
 
 import { Injectable } from '@angular/core';
 import {HttpClient, HttpHeaders} from '@angular/common/http';
-import {firstValueFrom, Observable} from 'rxjs';
+import {catchError, firstValueFrom, map, Observable, throwError} from 'rxjs';
 import {CanalDTO} from "../core/dto/CanalDTO";
+import {OlvidoPasswordDTO} from "../core/dto/OlvidoPasswordDTO";
+import {LoginComponent} from "./login.component";
+import {Login} from "../core/modelos/Login";
+import {Router, RouterLink} from "@angular/router";
 
 @Injectable({
   providedIn: 'root',
@@ -11,13 +15,17 @@ import {CanalDTO} from "../core/dto/CanalDTO";
 export class AuthService {
   private loginUrl = '/api/login_check';
   private registroUrl = '/api/auth/register';
+  private olvidoPassUrl = '/api/auth/recContrasena';
+  private cambiarPassUrl = '/api/auth/cambiarContrasena';
   private tokenKey = 'token';
   private token: string | null = null;
+  private tokenKeyCambioPassword = 'tokenCambioPassword';
+  private tokenCambioPassword: string | null = null;
   private username: string = "";
   private id: number = 0;
+  private readonly usernameKey = 'username';
 
-
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private router: Router) {}
 
   registroUsuario (canal:CanalDTO){
 
@@ -41,8 +49,56 @@ export class AuthService {
         console.error('Error en la petición:', error);
       }
     );
+  }
 
+  olvPassword(olvidoPassword: OlvidoPasswordDTO): Observable<any> {
+    // Encabezados de la petición
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Access-Control-Allow-Origin': '*',
+    });
 
+    // Convertir el objeto a JSON
+    const body = JSON.stringify(olvidoPassword);
+
+    console.log("El body tiene estos datos: ", body)
+
+    // Realizar la petición POST y convertir la respuesta en un observable
+    return this.http.post(this.olvidoPassUrl, body, { headers }).pipe(
+      map((response: any) => {
+        console.log('Respuesta exitosa:', response);
+        return response;
+      }),
+      catchError((error: any) => {
+        console.error('Error en la petición:', error);
+        return throwError(error);
+      })
+    );
+  }
+
+  cambiarPassword(cambiarPassword: Login): Observable<any> {
+    // Encabezados de la petición
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Access-Control-Allow-Origin': '*',
+    });
+
+    // Convertir el objeto a JSON
+    const body = JSON.stringify(cambiarPassword);
+
+    console.log("El body tiene estos datos: ", body)
+
+    // Realizar la petición POST y convertir la respuesta en un observable
+    return this.http.post(this.cambiarPassUrl, body, { headers }).pipe(
+      map((response: any) => {
+        console.log('Respuesta exitosa:', response);
+        return response;
+      }),
+      catchError((error: any) => {
+        console.error('Error en la petición:', error);
+        return throwError(error);
+      })
+    );
   }
 
   login(formValue: any) {
@@ -59,10 +115,8 @@ export class AuthService {
 
   // Método para comprobar si el usuario está autenticado
   isAuthenticated(): boolean {
-    // Verifica si el token está presente y no ha expirado
-    // return !!this.token && !this.isTokenExpired(this.token);
-    this.token = this.obtenerToken();
-    return !!this.token;
+      let token = localStorage.getItem('token');
+      return !!(token && token != '');
   }
 
   // Método para verificar si un token ha expirado
@@ -79,20 +133,33 @@ export class AuthService {
     localStorage.setItem(this.tokenKey, token);
   }
 
-  cerrarSesion() {
-    localStorage.removeItem(this.tokenKey);
+  logout(){
+    localStorage.clear();
+    this.router.navigate(['login']);
   }
 
-  obtenerToken(): string | null {
+  getToken(): string | null {
     return localStorage.getItem(this.tokenKey);
   }
 
-  setUsername(username: string) {
-    this.username = username;
+  setToken(token: string) {
+    localStorage.setItem(this.tokenKey, token);
   }
 
-  getUsername(): string {
-    return this.username;
+  getTokenCambioPassword(): string | null {
+    return localStorage.getItem(this.tokenKeyCambioPassword);
+  }
+
+  setTokenCambioPassword(token: string) {
+    localStorage.setItem(this.tokenKeyCambioPassword, token);
+  }
+
+  setUsername(username: string) {
+    localStorage.setItem(this.usernameKey, username);
+  }
+
+  getUsername(): string | null {
+    return localStorage.getItem(this.usernameKey);
   }
 
   setId(id: number) {
@@ -106,4 +173,13 @@ export class AuthService {
   // getData(): Observable<any> {
   //   return this.http.get(`${this.apiUrl}/data`);
   // }
+
+  autorizarPeticion(){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + localStorage.getItem('token'),
+    });
+
+    return {headers:headers}
+  }
 }

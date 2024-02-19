@@ -75,7 +75,7 @@ export class RegistroComponent implements OnInit {
 
         console.log("Respuesta de la petición: ", respuesta)
 
-        await this.router.navigateByUrl("");
+        await this.router.navigateByUrl("/login");
       } else {
         console.error("Datos de registro no encontrados en los parámetros de la URL.");
     }

@@ -43,7 +43,8 @@ export class LoginComponent implements AfterViewInit {
     if (response.token != null) {
       this.userService.setId(response.id);
       this.currentUsername = this.formularioLogin.value.username;
-      this.userService.setUsername(this.currentUsername);
+      this.userService.setUsername(this.formularioLogin.get("username")?.value);
+      this.userService.setToken(response.token);
 
       await this.router.navigateByUrl("");
     } else {

@@ -15,6 +15,8 @@ import { LoginComponent } from "./login/login.component";
 import {RegistroComponent} from "./registro/registro.component";
 import {ReactiveFormsModule} from "@angular/forms";
 import {CanalService} from "./public/canal/canal.service";
+import {OlvidoPasswordComponent} from "./olvido-password/olvido-password.component";
+import {CambiarPasswordComponent} from "./cambiar-password/cambiar-password.component";
 
 @NgModule({
   declarations: [
@@ -24,7 +26,9 @@ import {CanalService} from "./public/canal/canal.service";
     FooterComponent,
     CanalComponent,
     LoginComponent,
-    RegistroComponent
+    RegistroComponent,
+    OlvidoPasswordComponent,
+    CambiarPasswordComponent
   ],
   imports: [
     BrowserModule,
