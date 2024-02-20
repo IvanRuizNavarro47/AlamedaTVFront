@@ -17,6 +17,7 @@ import {ReactiveFormsModule} from "@angular/forms";
 import {CanalService} from "./public/canal/canal.service";
 import {OlvidoPasswordComponent} from "./olvido-password/olvido-password.component";
 import {CambiarPasswordComponent} from "./cambiar-password/cambiar-password.component";
+import {VerificarCuentaComponent} from "./verificar-cuenta/verificar-cuenta.component";
 
 @NgModule({
   declarations: [
@@ -28,7 +29,8 @@ import {CambiarPasswordComponent} from "./cambiar-password/cambiar-password.comp
     LoginComponent,
     RegistroComponent,
     OlvidoPasswordComponent,
-    CambiarPasswordComponent
+    CambiarPasswordComponent,
+    VerificarCuentaComponent
   ],
   imports: [
     BrowserModule,

@@ -17,6 +17,7 @@ export class AuthService {
   private registroUrl = '/api/auth/register';
   private olvidoPassUrl = '/api/auth/recContrasena';
   private cambiarPassUrl = '/api/auth/cambiarContrasena';
+  private verfCuentaUrl = '/api/auth/verificarCuenta';
   private tokenKey = 'token';
   private token: string | null = null;
   private tokenKeyCambioPassword = 'tokenCambioPassword';
@@ -48,6 +49,29 @@ export class AuthService {
       (error) => {
         console.error('Error en la petición:', error);
       }
+    );
+  }
+
+  verificarCuenta(username: string | null): Observable<any> {
+    // Encabezados de la petición
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json',
+      'Access-Control-Allow-Origin': '*',
+    });
+
+    // Convertir el objeto a JSON
+    const body = {'username': '' + username + ''};
+
+    // Realizar la petición POST y convertir la respuesta en un observable
+    return this.http.post(this.verfCuentaUrl, body, { headers }).pipe(
+      map((response: any) => {
+        console.log('Respuesta exitosa:', response);
+        return response;
+      }),
+      catchError((error: any) => {
+        console.error('Error en la petición:', error);
+        return throwError(error);
+      })
     );
   }
 
