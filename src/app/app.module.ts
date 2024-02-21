@@ -18,6 +18,7 @@ import {CanalService} from "./public/canal/canal.service";
 import {OlvidoPasswordComponent} from "./olvido-password/olvido-password.component";
 import {CambiarPasswordComponent} from "./cambiar-password/cambiar-password.component";
 import {VerificarCuentaComponent} from "./verificar-cuenta/verificar-cuenta.component";
+import { VideoComponent } from './public/video/video.component';
 
 @NgModule({
   declarations: [
@@ -30,7 +31,8 @@ import {VerificarCuentaComponent} from "./verificar-cuenta/verificar-cuenta.comp
     RegistroComponent,
     OlvidoPasswordComponent,
     CambiarPasswordComponent,
-    VerificarCuentaComponent
+    VerificarCuentaComponent,
+    VideoComponent
   ],
   imports: [
     BrowserModule,

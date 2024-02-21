@@ -7,6 +7,7 @@ import {CanalComponent} from "./public/canal/canal.component";
 import {OlvidoPasswordComponent} from "./olvido-password/olvido-password.component";
 import {CambiarPasswordComponent} from "./cambiar-password/cambiar-password.component";
 import {VerificarCuentaComponent} from "./verificar-cuenta/verificar-cuenta.component";
+import { VideoComponent } from './public/video/video.component';
 
 const routes: Routes = [
   {
@@ -26,7 +27,8 @@ const routes: Routes = [
   { path: 'cambiarPassword/:token', component: CambiarPasswordComponent, pathMatch: 'full' },
   {path: 'inicio', component: InicioComponent, pathMatch: 'full'},
   { path: '',  component:InicioComponent },
-  { path: 'canal/:id', component:CanalComponent }
+  { path: 'canal/:id', component:CanalComponent },
+  {path: 'video', component: VideoComponent, pathMatch: 'full'},
 ];
 
 

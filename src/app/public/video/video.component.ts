@@ -1,21 +1,10 @@
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { IonicModule } from '@ionic/angular';
-import { FormsModule } from '@angular/forms';
-import { VideoService } from './video.service';
-import { YouTubePlayerModule } from "@angular/youtube-player";
-import { AppRoutingModule } from '../../app-routing.module';
+import { Component } from '@angular/core';
 
-
-@NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    IonicModule,
-    AppRoutingModule,
-    YouTubePlayerModule
-  ],
-  declarations: [VideoService]
+@Component({
+selector: 'app-video',
+templateUrl: './video.component.html',
+styleUrls: ['./video.component.scss']
 })
-export class HomePageModule {}
-
+export class VideoComponent {
+// Aquí va la lógica del componente
+}
