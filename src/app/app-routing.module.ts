@@ -7,7 +7,6 @@ import {CanalComponent} from "./public/canal/canal.component";
 import {OlvidoPasswordComponent} from "./olvido-password/olvido-password.component";
 import {CambiarPasswordComponent} from "./cambiar-password/cambiar-password.component";
 import {VerificarCuentaComponent} from "./verificar-cuenta/verificar-cuenta.component";
-import { VideoComponent } from './public/video/video.component';
 
 const routes: Routes = [
   {
